@@ -31,11 +31,11 @@ endings = [
     "if you trust your instincts."
 ]
 
-colours = ["Red", "Blue", "Green", "Gold", "Purple", "Black"]
+colours = ["Red", "Blue", "Green", "Gold", "Purple", "Black", "Orange", "Teal"]
 
 def generate_fortune():
     fortune = f"{random.choice(openings)} {random.choice(actions)} {random.choice(endings)}"
-    lucky_number = random.randint(1, 99)
+    lucky_number = random.randint(0, 36)
     lucky_colour = random.choice(colours)
     return fortune, lucky_number, lucky_colour
 
@@ -46,30 +46,30 @@ class FortuneApp(QWidget):
         super().__init__()
 
         self.setWindowTitle("Fortune Cookie 🥠")
-        self.setFixedSize(420, 320)
+        self.setFixedSize(800, 600)
 
         layout = QVBoxLayout()
 
         # 🥠 HUGE EMOJI
         self.cookie = QLabel("🥠")
         self.cookie.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.cookie.setFont(QFont("Arial", 64))
+        self.cookie.setFont(QFont("Arial", 90))
 
         # Title
         self.title = QLabel("Fortune Cookie")
         self.title.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.title.setFont(QFont("Arial", 16, QFont.Weight.Bold))
+        self.title.setFont(QFont("Arial", 80, QFont.Weight.Bold))
 
         # Fortune text
         self.fortune_label = QLabel("Click below to reveal your fortune")
         self.fortune_label.setWordWrap(True)
         self.fortune_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.fortune_label.setFont(QFont("Arial", 11))
+        self.fortune_label.setFont(QFont("Arial", 20))
 
         # Extra info
         self.extra_label = QLabel("")
         self.extra_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.extra_label.setFont(QFont("Arial", 10))
+        self.extra_label.setFont(QFont("Arial", 20))
 
         # Buttons
         self.button = QPushButton("Get Fortune")
